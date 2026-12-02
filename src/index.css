@@ -1,0 +1,482 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@theme {
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth editorial view entrance & atmospheric weather compositor-only keyframes */
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes skyCloudDrift {
+  0% {
+    transform: translate3d(-12%, 0, 0);
+  }
+  50% {
+    transform: translate3d(10%, -4px, 0);
+  }
+  100% {
+    transform: translate3d(-12%, 0, 0);
+  }
+}
+
+@keyframes skySunHalo {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.82;
+    transform: scale(1.07);
+  }
+}
+
+@keyframes skyRainFall {
+  0% {
+    transform: translate3d(0, -18px, 0) rotate(12deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-24px, 240px, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes skySnowDrift {
+  0% {
+    transform: translate3d(0, -12px, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.82;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(26px, 230px, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes skyStarTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes tabIndicatorIn {
+  from {
+    opacity: 0;
+    transform: scaleX(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-tab-indicator {
+  animation: tabIndicatorIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: center;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: cardEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger {
+  animation: cardEnter 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--stagger-i, 0) * 42ms);
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3.5px, 0);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes barGrowX {
+  from {
+    opacity: 0.4;
+    transform: scaleX(0.15);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.animate-bar-grow {
+  animation: barGrowX 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left center;
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(148, 163, 184, 0.14) 50%,
+    transparent 100%
+  );
+  animation: shimmerSweep 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.glass-surface {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -12px rgba(2, 6, 23, 0.38);
+}
+
+.touch-press {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.touch-press:active {
+  transform: scale(0.965);
+}
+
+.card-hover-lift {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, background-color 200ms ease, box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .card-hover-lift:hover {
+    transform: translate3d(0, -2.5px, 0);
+  }
+}
+
+.card-hover-lift:active {
+  transform: scale(0.985);
+}
+
+.mobile-snap-row {
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-snap-row > * {
+  scroll-snap-align: start;
+}
+
+.animate-sky-cloud {
+  animation: skyCloudDrift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sky-cloud-slow {
+  animation: skyCloudDrift 38s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+.animate-sky-sun {
+  animation: skySunHalo 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sky-rain {
+  animation: skyRainFall 1.35s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sky-snow {
+  animation: skySnowDrift 5.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-sky-star {
+  animation: skyStarTwinkle 4.2s ease-in-out infinite;
+  will-change: opacity;
+}
+
+@keyframes auroraRibbon {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0) scaleX(1) skewX(-6deg);
+    opacity: 0.44;
+  }
+  50% {
+    transform: translate3d(5%, -4px, 0) scaleX(1.08) skewX(4deg);
+    opacity: 0.72;
+  }
+}
+
+.animate-aurora-ribbon {
+  animation: auroraRibbon 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes solarWindStream {
+  from {
+    stroke-dashoffset: 68;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-solar-wind-stream {
+  animation: solarWindStream 5s linear infinite;
+}
+
+@keyframes orbitalSpin360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+/* MapLibre GL 3D Google Earth Globe rich deep-space starfield & cosmic horizon backdrop */
+.globe-space-stage {
+  background-color: #020510;
+  background-image:
+    radial-gradient(1.2px 1.2px at 8% 14%, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(1px 1px at 15% 42%, rgba(186, 230, 253, 0.7), transparent),
+    radial-gradient(1.4px 1.4px at 22% 76%, rgba(226, 232, 240, 0.72), transparent),
+    radial-gradient(1px 1px at 31% 19%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.2px 1.2px at 42% 8%, rgba(254, 240, 138, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 64% 16%, rgba(186, 230, 253, 0.85), transparent),
+    radial-gradient(1px 1px at 73% 31%, rgba(255, 255, 255, 0.68), transparent),
+    radial-gradient(1.3px 1.3px at 84% 24%, rgba(255, 255, 255, 0.78), transparent),
+    radial-gradient(1.2px 1.2px at 92% 62%, rgba(226, 232, 240, 0.68), transparent),
+    radial-gradient(1px 1px at 88% 84%, rgba(167, 243, 208, 0.62), transparent),
+    radial-gradient(1px 1px at 54% 89%, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.1px 1.1px at 11% 86%, rgba(186, 230, 253, 0.62), transparent),
+    radial-gradient(1px 1px at 47% 27%, rgba(255, 255, 255, 0.52), transparent),
+    radial-gradient(1px 1px at 79% 73%, rgba(255, 255, 255, 0.56), transparent),
+    radial-gradient(circle at 50% 50%, rgba(14, 42, 88, 0.42) 0%, rgba(5, 13, 30, 0.78) 54%, #020510 100%);
+}
+
+.maplibregl-map {
+  font-family: var(--font-sans);
+}
+
+.maplibregl-popup-content {
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 28px -6px rgba(15, 23, 42, 0.24);
+  padding: 10px 12px;
+  color: #0f172a;
+}
+
+.dark .maplibregl-popup-content,
+.globe-space-stage .maplibregl-popup-content {
+  background: rgba(6, 12, 26, 0.94);
+  color: #f8fafc;
+  border-color: rgba(148, 163, 184, 0.24);
+  backdrop-filter: blur(10px);
+}
+
+.dark .maplibregl-popup-tip,
+.globe-space-stage .maplibregl-popup-tip {
+  border-top-color: rgba(6, 12, 26, 0.94);
+  border-bottom-color: rgba(6, 12, 26, 0.94);
+}
+
+.maplibregl-popup-close-button {
+  font-size: 16px;
+  padding: 2px 6px;
+  color: #64748b;
+}
+
+.dark .maplibregl-popup-close-button,
+.globe-space-stage .maplibregl-popup-close-button {
+  color: #94a3b8;
+}
+
+.maplibregl-ctrl-group {
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.34) !important;
+}
+
+.globe-space-stage .maplibregl-ctrl-group {
+  background: rgba(6, 12, 26, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(10px);
+}
+
+.globe-space-stage .maplibregl-ctrl-group button {
+  background-color: transparent !important;
+  width: 34px !important;
+  height: 34px !important;
+  transition: background-color 150ms ease;
+}
+
+.globe-space-stage .maplibregl-ctrl-group button + button {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.globe-space-stage .maplibregl-ctrl-group button:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.globe-space-stage .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.35);
+}
+
+.maplibregl-ctrl-scale {
+  background: rgba(2, 6, 23, 0.72) !important;
+  color: #e2e8f0 !important;
+  border-color: rgba(148, 163, 184, 0.6) !important;
+  font-family: var(--font-mono);
+  font-size: 10px !important;
+  border-radius: 5px;
+  padding: 1px 6px !important;
+}
+
+@media (max-width: 639px) {
+  .maplibregl-ctrl-top-right {
+    top: 8px;
+    right: 8px;
+  }
+  .globe-space-stage .maplibregl-ctrl-group button {
+    width: 38px !important;
+    height: 38px !important;
+  }
+  .maplibregl-ctrl-bottom-right {
+    display: none;
+  }
+  .maplibregl-popup-content {
+    max-width: min(292px, calc(100vw - 32px));
+    padding: 9px 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MétéoScope",
+  "description": "Application météorologique complète avec données atmosphériques, qualité de l'air, pollens, cartes radar interactives, graphiques prévisionnels personnalisables et assistant météorologue IA intégré.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
